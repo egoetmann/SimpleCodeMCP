@@ -1,0 +1,46 @@
+# SimpleCodeMCP Configuration Template
+# Copy this file to simplecode_mcp.yaml and adjust the values
+
+library:
+  # Name of your library (used for identification)
+  name: "my-internal-lib"
+  
+  # Absolute path to the library to index
+  path: "/path/to/my-internal-lib"
+  
+  # Programming language of the library
+  # Supported: python, c++, javascript, typescript, java, go
+  language: "python"
+  
+  # Whether to index internal/private functions and classes
+  # true: Index everything (including _private functions)
+  # false: Only index public API
+  include_private: true
+
+indexing:
+  # When to trigger re-indexing
+  # Options: manual | on_commit | watch
+  # - manual: Run 'simplecode-mcp reindex' manually
+  # - on_commit: Automatically reindex on git commits (requires git hook setup)
+  # - watch: Watch for file changes and reindex automatically
+  trigger: "manual"
+  
+  # Embedding model to use for semantic search
+  # Options: local | openai
+  # - local: Use sentence-transformers (offline, slower, no API key needed)
+  # - openai: Use OpenAI API (faster, better quality, requires API key)
+  embedding_model: "local"
+
+server:
+  # Host to bind the MCP server to
+  host: "localhost"
+  
+  # Port to run the MCP server on
+  port: 8000
+  
+  # Authentication (optional, leave as null for no auth)
+  auth: null
+  # Example with bearer token:
+  # auth:
+  #   type: "bearer"
+  #   token: "your-secret-token-here"

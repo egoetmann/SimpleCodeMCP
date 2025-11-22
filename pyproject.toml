@@ -1,0 +1,80 @@
+[project]
+name = "simplecode-mcp"
+version = "0.1.0"
+description = "Turn internal code libraries into AI-accessible knowledge sources via MCP"
+readme = "README.md"
+authors = [
+    { name = "Eduard G", email = "e.goetmann@gmail.com" }
+]
+requires-python = ">=3.11"
+homepage = "https://github.com/egoetmann/SimpleCodeMCP"
+repository = "https://github.com/egoetmann/SimpleCodeMCP"
+documentation = "https://github.com/egoetmann/SimpleCodeMCP#readme"
+dependencies = [
+    "fastapi>=0.104.0",
+    "uvicorn[standard]>=0.24.0",
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+    "pyyaml>=6.0",
+    "chromadb>=0.4.18",
+    "sentence-transformers>=2.2.2",
+    "typer>=0.9.0",
+    "rich>=13.7.0",
+    "libcst>=1.1.0",
+    "jedi>=0.19.0",
+    "mcp>=0.9.0",
+    "tqdm>=4.66.0",
+]
+license = "MIT"
+keywords = ["mcp", "ai", "code-indexing", "documentation", "llm"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+
+[project.scripts]
+simplecode-mcp = "simplecodemcp.__main__:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.11.0",
+    "ruff>=0.1.6",
+    "mypy>=1.7.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --cov=simplecodemcp --cov-report=term-missing"
+
+[tool.black]
+line-length = 100
+target-version = ["py311", "py312", "py313"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/simplecodemcp"]
