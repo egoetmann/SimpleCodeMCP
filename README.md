@@ -190,8 +190,31 @@ Retrieves all tests related to a function or class.
 
 ## Installation
 
+### For Users
+
 ```bash
 pip install simplecode-mcp
+```
+
+### For Development
+
+This project uses [uv](https://github.com/astral-sh/uv) for fast Python package management:
+
+```bash
+# Install uv
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# Clone the repository
+git clone https://github.com/yourusername/simplecode-mcp.git
+cd simplecode-mcp
+
+# Install dependencies and create virtual environment
+uv sync
+
+# Activate the virtual environment
+source .venv/bin/activate  # On Unix/macOS
+# or
+.venv\Scripts\activate  # On Windows
 ```
 
 ## Quick Start
@@ -337,7 +360,27 @@ New team members can explore internal libraries through their AI assistant witho
 
 ## Contributing
 
-Contributions are welcome! Areas we'd love help with:
+Contributions are welcome! This project uses [uv](https://github.com/astral-sh/uv) for dependency management.
+
+### Setup Development Environment
+
+```bash
+# Install uv
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# Clone and setup
+git clone https://github.com/yourusername/simplecode-mcp.git
+cd simplecode-mcp
+uv sync
+
+# Run tests
+uv run pytest
+
+# Run the CLI in development mode
+uv run simplecode-mcp --help
+```
+
+### Areas We'd Love Help With
 - Support for additional languages (JS/TS, Java, Go, Rust)
 - Better test example extraction
 - Performance optimizations for large codebases
