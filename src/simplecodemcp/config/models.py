@@ -1,9 +1,18 @@
 """Configuration models for SimpleCodeMCP using Pydantic."""
 
+from enum import Enum
 from pathlib import Path
 from typing import Literal, Optional
 
 from pydantic import BaseModel, Field, field_validator
+
+
+class EmbeddingProvider(str, Enum):
+    """Embedding model providers."""
+
+    LOCAL = "local"  # sentence-transformers
+    OPENAI = "openai"  # OpenAI embeddings API
+    AZURE = "azure"  # Azure OpenAI embeddings
 
 
 class AuthConfig(BaseModel):
@@ -42,9 +51,19 @@ class IndexingConfig(BaseModel):
     trigger: Literal["manual", "on_commit", "watch"] = Field(
         default="manual", description="When to trigger re-indexing"
     )
-    embedding_model: Literal["local", "openai"] = Field(
-        default="local", description="Embedding model to use"
+    embedding_model: Literal["local", "openai", "azure"] = Field(
+        default="local", description="Embedding model provider"
     )
+    
+    # OpenAI configuration
+    openai_api_key: Optional[str] = Field(default=None, description="OpenAI API key")
+    openai_model: str = Field(default="text-embedding-3-small", description="OpenAI embedding model")
+    
+    # Azure OpenAI configuration
+    azure_api_key: Optional[str] = Field(default=None, description="Azure OpenAI API key")
+    azure_endpoint: Optional[str] = Field(default=None, description="Azure OpenAI endpoint URL")
+    azure_deployment: Optional[str] = Field(default=None, description="Azure OpenAI deployment name")
+    azure_api_version: str = Field(default="2024-02-01", description="Azure OpenAI API version")
 
 
 class ServerConfig(BaseModel):

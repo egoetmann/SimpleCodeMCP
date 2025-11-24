@@ -1,15 +1,13 @@
 [project]
 name = "simplecode-mcp"
 version = "0.1.0"
-description = "Turn internal code libraries into AI-accessible knowledge sources via MCP"
+description = "Turn internal code libraries into AI-accessible knowledge sources via MCP server with semantic search"
 readme = "README.md"
+license = {text = "MIT"}
 authors = [
     { name = "Eduard G", email = "e.goetmann@gmail.com" }
 ]
 requires-python = ">=3.11"
-homepage = "https://github.com/egoetmann/SimpleCodeMCP"
-repository = "https://github.com/egoetmann/SimpleCodeMCP"
-documentation = "https://github.com/egoetmann/SimpleCodeMCP#readme"
 dependencies = [
     "fastapi>=0.104.0",
     "uvicorn[standard]>=0.24.0",
@@ -24,9 +22,9 @@ dependencies = [
     "jedi>=0.19.0",
     "mcp>=0.9.0",
     "tqdm>=4.66.0",
+    "openai>=1.0.0",
 ]
-license = "MIT"
-keywords = ["mcp", "ai", "code-indexing", "documentation", "llm"]
+keywords = ["mcp", "ai", "code-indexing", "semantic-search", "documentation", "llm", "code-analysis", "embeddings"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
@@ -35,6 +33,13 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
 ]
+
+[project.urls]
+Homepage = "https://github.com/egoetmann/SimpleCodeMCP"
+"Source Code" = "https://github.com/egoetmann/SimpleCodeMCP"
+"Bug Tracker" = "https://github.com/egoetmann/SimpleCodeMCP/issues"
+Documentation = "https://github.com/egoetmann/SimpleCodeMCP#readme"
+Changelog = "https://github.com/egoetmann/SimpleCodeMCP/blob/main/CHANGELOG.md"
 
 [project.scripts]
 simplecode-mcp = "simplecodemcp.__main__:main"

@@ -39,6 +39,13 @@ class IndexingPipeline:
         self.vector_store = VectorStore(
             persist_directory=storage_dir / "vector_db",
             collection_name=config.library.name,
+            embedding_model=config.indexing.embedding_model,
+            openai_api_key=config.indexing.openai_api_key,
+            openai_model=config.indexing.openai_model,
+            azure_api_key=config.indexing.azure_api_key,
+            azure_endpoint=config.indexing.azure_endpoint,
+            azure_deployment=config.indexing.azure_deployment,
+            azure_api_version=config.indexing.azure_api_version,
         )
 
     def run(self) -> dict:

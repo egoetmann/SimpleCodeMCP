@@ -26,10 +26,21 @@ indexing:
   trigger: "manual"
   
   # Embedding model to use for semantic search
-  # Options: local | openai
-  # - local: Use sentence-transformers (offline, slower, no API key needed)
+  # Options: local | openai | azure
+  # - local: Use sentence-transformers (offline, free, no API key needed)
   # - openai: Use OpenAI API (faster, better quality, requires API key)
+  # - azure: Use Azure OpenAI (enterprise, requires Azure subscription)
   embedding_model: "local"
+  
+  # OpenAI configuration (required if embedding_model: "openai")
+  # openai_api_key: "${OPENAI_API_KEY}"  # Or set OPENAI_API_KEY environment variable
+  # openai_model: "text-embedding-3-small"  # Options: text-embedding-3-small, text-embedding-3-large, text-embedding-ada-002
+  
+  # Azure OpenAI configuration (required if embedding_model: "azure")
+  # azure_api_key: "${AZURE_OPENAI_API_KEY}"  # Or set AZURE_OPENAI_API_KEY environment variable
+  # azure_endpoint: "${AZURE_OPENAI_ENDPOINT}"  # e.g., https://your-resource.openai.azure.com/
+  # azure_deployment: "${AZURE_OPENAI_DEPLOYMENT}"  # Your deployment name in Azure
+  # azure_api_version: "2024-02-01"  # API version
 
 server:
   # Host to bind the MCP server to

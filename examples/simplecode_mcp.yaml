@@ -29,9 +29,20 @@ indexing:
   max_file_size: 10
   
   # Vector embedding settings
+  # Options: "local" (sentence-transformers), "openai" (OpenAI API), "azure" (Azure OpenAI)
   embedding_model: "local"
   chunk_size: 512
   chunk_overlap: 50
+  
+  # OpenAI configuration (if embedding_model: "openai")
+  # openai_api_key: "${OPENAI_API_KEY}"  # Or set OPENAI_API_KEY env var
+  # openai_model: "text-embedding-3-small"  # or "text-embedding-3-large", "text-embedding-ada-002"
+  
+  # Azure OpenAI configuration (if embedding_model: "azure")
+  # azure_api_key: "${AZURE_OPENAI_API_KEY}"
+  # azure_endpoint: "${AZURE_OPENAI_ENDPOINT}"
+  # azure_deployment: "${AZURE_OPENAI_DEPLOYMENT}"
+  # azure_api_version: "2024-02-01"
 
 server:
   host: "0.0.0.0"

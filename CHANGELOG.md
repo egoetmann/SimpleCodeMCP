@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Multiple embedding provider support: OpenAI and Azure OpenAI
+- New `EmbeddingProvider` enum for type-safe provider selection
+- OpenAI API integration for embeddings (text-embedding-3-small/large)
+- Azure OpenAI Service integration for enterprise deployments
+- Environment variable support for API keys (OPENAI_API_KEY, AZURE_OPENAI_*)
+- Comprehensive embedding providers documentation (EMBEDDING_PROVIDERS.md)
+
+### Changed
+- `IndexingConfig.embedding_model` now accepts "local", "openai", or "azure"
+- `VectorStore` constructor extended with OpenAI and Azure parameters
+- Updated configuration templates with embedding provider examples
+
+### Dependencies
+- Added `openai>=1.0.0` for OpenAI and Azure OpenAI support
+
 ## [0.1.0] - 2025-11-22
 
 ### Added

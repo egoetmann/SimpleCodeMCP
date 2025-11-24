@@ -86,6 +86,13 @@ It then exposes this knowledge through an MCP server that AI agents can query to
 - **Go** (planned)
 - Extensible architecture for additional languages
 
+### Multiple Embedding Providers
+- **Local** (sentence-transformers) - Free, offline, privacy-friendly
+- **OpenAI** - High quality, fast, cloud-based
+- **Azure OpenAI** - Enterprise support, data residency control
+
+See [EMBEDDING_PROVIDERS.md](EMBEDDING_PROVIDERS.md) for detailed comparison and setup.
+
 ### MCP Tools
 
 The server exposes the following tools to AI agents:
